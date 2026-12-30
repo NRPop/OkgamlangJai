@@ -2,7 +2,7 @@
 'use strict';
 const SAMPLE=[['Push-up','Chest'],['Dumbbell Row','Back'],['Squat','Legs'],['Dumbbell Press','Shoulders'],['Romanian Deadlift','Legs'],['Plank','Core'],['Biceps Curl','Arms'],['Lunge','Legs']].map(([name,muscle],i)=>({id:'sample-'+(i+1),name,muscle,mode:name==='Plank'?'time':'reps'}));
 
-const LEVELS={unset:'ไม่ระบุ',beginner:'เริ่มต้น / กลับมาฝึก',intermediate:'ระดับกลาง',advanced:'ระดับสูง'};
+const LEVELS={unset:'ไม่ระบุ',beginner:'เริ่มต้น',intermediate:'ระดับกลาง',advanced:'ระดับสูง'};
 const BODY_PARTS={Chest:'อก',Back:'หลัง',Shoulders:'ไหล่',Arms:'แขน',Core:'แกนกลาง',Legs:'ขา',Hips:'สะโพก / ก้น'};
 const EQUIPMENT={dumbbell:'ดัมเบล',barbell:'บาร์เบล',kettlebell:'เคตเทิลเบล',band:'ยางยืด',bench:'ม้านั่ง',mat:'เสื่อ',pullup:'บาร์โหน',cable:'เคเบิล',machine:'เครื่องออกกำลังกาย',other:'อื่น ๆ'};
 const TRAINING_SOURCE='https://acsm.org/resistance-training-guidelines-update-2026/';
@@ -20,7 +20,7 @@ const META={
  'sample-8':{level:'beginner',primary:['Legs','Hips'],secondary:['Core'],equipment:[],note:'Lunge น้ำหนักตัว ต้องทรงตัว เริ่มเดินก้าวสั้นหรือใช้ที่พยุงเมื่อจำเป็น',source:ACE_BEGINNER}
 };
 const ownKey=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
-function newProfileData(id,name){return {id,name,bodyWeight:null,equipment:[],level:'unset',focus:[],weak:[],focusWeak:false}}
+function newProfileData(id,name){return {id,name,bodyWeight:null,equipment:[],level:'unset',previousLevel:null,focus:[],weak:[],focusWeak:false}}
 function validateEquipment(list){
  if(!Array.isArray(list)||list.length>50)throw Error('ข้อมูลอุปกรณ์ไม่ถูกต้อง (สูงสุด 50 รายการ)');
  const seen=new Set();
@@ -30,7 +30,19 @@ function validateEquipment(list){
  });
 }
 function validateAreas(list){if(!Array.isArray(list)||list.length>Object.keys(BODY_PARTS).length||list.some(x=>!ownKey(BODY_PARTS,x)))throw Error('ข้อมูลกล้ามเนื้อที่เน้นไม่ถูกต้อง');return [...new Set(list)]}
-function normalizeProfile(p){p.equipment=validateEquipment(p.equipment===undefined?[]:p.equipment);p.level=p.level===undefined?'unset':p.level;if(!ownKey(LEVELS,p.level))throw Error('ระดับการฝึกไม่ถูกต้อง');p.focus=validateAreas(p.focus===undefined?[]:p.focus);p.weak=validateAreas(p.weak===undefined?[]:p.weak);p.focusWeak=p.focusWeak===undefined?false:p.focusWeak;if(typeof p.focusWeak!=='boolean')throw Error('การตั้งค่าจุดอ่อนไม่ถูกต้อง');return p}
+function normalizeProfile(p){
+ p.equipment=validateEquipment(p.equipment===undefined?[]:p.equipment);
+ p.level=p.level===undefined?'unset':p.level;
+ if(!ownKey(LEVELS,p.level))throw Error('ระดับการฝึกไม่ถูกต้อง');
+ // null = not returning (including legacy profiles); 'unset' = returning but unsure.
+ if(p.previousLevel===undefined)p.previousLevel=null;
+ if(p.previousLevel!==null&&!ownKey(LEVELS,p.previousLevel))throw Error('กรุณาเลือกระดับก่อนหยุดฝึก');
+ p.focus=validateAreas(p.focus===undefined?[]:p.focus);
+ p.weak=validateAreas(p.weak===undefined?[]:p.weak);
+ p.focusWeak=p.focusWeak===undefined?false:p.focusWeak;
+ if(typeof p.focusWeak!=='boolean')throw Error('การตั้งค่าจุดอ่อนไม่ถูกต้อง');
+ return p
+}
 function profileById(db){return db.profiles.find(p=>p.id===db.profileId)}
 function exerciseMeta(e){
  const known=META[e.id];
