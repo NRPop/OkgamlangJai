@@ -5,3 +5,16 @@
 .planIntro{margin-bottom:1rem;line-height:1.55}.planName{display:flex;align-items:center;gap:.7rem;min-width:0;flex:1}.orderNumber{display:grid;place-items:center;flex:0 0 2.1rem;height:2.1rem;background:#2d443c;color:var(--accent);font-weight:800;border-radius:.6rem}.sortButtons{display:flex;gap:.35rem}.sortButtons button{padding:.5rem .7rem;font-size:.87rem}.planFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.planFields label{font-size:.82rem}.planFields input{padding:.65rem .5rem}.sessionProgress{margin-bottom:1rem;height:8px}.guided{text-align:center;padding:1.35rem;gap:.65rem;background:linear-gradient(145deg,#20392f,#192a32);border-color:#658252}.guided.restPhase{background:#203d35}.currentExercise{font-size:clamp(1.65rem,5vw,2.2rem)}.bigTimer{font-size:clamp(3.7rem,14vw,5.5rem);line-height:1.15;margin:.5rem 0}.guided form{text-align:left}.doneButton{font-size:1.1rem;padding:1rem}.timerActions{justify-content:center}.actualTime{display:block;color:var(--text);background:#13232b;border:1px solid var(--border);border-radius:12px;padding:.8rem;min-height:44px;margin-top:.35rem}.queueItem{display:flex;justify-content:space-between;align-items:center;gap:.6rem}.queueCurrent{border-color:#91bd62}.queueItem .badge{white-space:nowrap}@media(max-width:380px){.planFields{gap:.35rem}.planFields label{font-size:.75rem}.planExercise{padding:.75rem}.sortButtons button{padding:.4rem .55rem}.guided{padding:1rem}}
 
 .brand{min-width:0;flex:1;gap:.65rem}.brandText{min-width:0}.brandText b{font-size:clamp(.85rem,3.6vw,1rem);line-height:1.2;overflow-wrap:normal}.pixelHeart{flex:0 0 42px;background:#2b343d;border:1px solid #48525b}.profileButton{flex:0 1 auto;max-width:34%}@media(max-width:380px){.brand{gap:.45rem}.pixelHeart{width:35px;height:35px;flex-basis:35px}.pixelHeart svg{width:24px;height:24px}.profileButton{max-width:32%;padding:.65rem .55rem}}
+
+/* Google Identity branding: dark pill with official multicolor G, Thai localized CTA. */
+.authDivider {display:flex;align-items:center;gap:.85rem;color:var(--sub);font-size:.9rem;margin:1rem 0}
+.authDivider::before,.authDivider::after {content:"";flex:1;height:1px;background:var(--border)}
+button.googleLogin {background:#131314;color:#e3e3e3;border:1px solid #8e918f;border-radius:999px;min-height:48px;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Google Sans",system-ui,sans-serif;font-size:14px;font-weight:500;line-height:20px}
+button.googleLogin:hover {background:#242426;border-color:#a8aba9}
+button.googleLogin:focus-visible {outline:2px solid #b9f36b;outline-offset:3px}
+.googleIcon {display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;width:30px;height:30px;flex:0 0 30px}
+.googleIcon img {display:block;width:20px;height:20px;object-fit:contain}
+
+.emailLogin {margin:.8rem 0 .2rem;border:1px solid var(--border);border-radius:14px;padding:.8rem}
+.emailLogin summary {cursor:pointer;font-size:.9rem;color:var(--sub);font-weight:600}
+.emailLogin[open] .sub {margin:.65rem 0}
